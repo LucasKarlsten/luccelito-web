@@ -18,7 +18,7 @@ Each application is developed and deployed independently. This repository is ded
 - **Infrastructure:** OpenTofu in [luccelito-infra](https://github.com/LucasKarlsten/luccelito-infra).
 - **Domain:** [luccelito.com](https://luccelito.com).
 
-The application framework and deployment workflow have **not been set up yet**. The technology choices above describe the intended direction, not an already deployed site.
+The first version uses plain HTML and CSS. The deployment workflow is not configured yet, and the site is not deployed.
 
 ## Repository responsibilities
 
@@ -32,12 +32,16 @@ Application deployments and infrastructure changes are managed separately to avo
 
 ## Status
 
-🚧 **Bootstrap phase** — README and project structure first; application and deployment pipeline are next.
+🚧 **Bootstrap phase** — static landing page and Wrangler configuration are in place; deployment pipeline is next.
 
 ## Next steps
 
-1. Scaffold a minimal developer hub.
-2. Configure Wrangler and local development.
+1. Validate the minimal developer hub locally.
+2. Pin Wrangler and commit the dependency lockfile.
 3. Add a GitHub Actions deployment workflow with a scoped Cloudflare token.
 4. Publish the first version at `luccelito.com`.
 5. Link Glyph Studio and Kassen as they become available.
+
+## Local development
+
+With Node.js installed, run `npx wrangler dev` from the repository root to preview the site. Wrangler is not pinned yet; pinning it and adding a lockfile are required before CI deployment.
