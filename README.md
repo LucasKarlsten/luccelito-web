@@ -4,21 +4,24 @@ The source repository for **[luccelito.com](https://luccelito.com)**, my persona
 
 ## About
 
-A small home for my projects, experiments, and things I'm building. The hub will serve as a landing page and a starting point for exploring projects such as:
+A small home for my projects, experiments, and things I'm building.
 
-- **Glyph Studio** — a tool for working with text and terminal-style graphics.
-- **Karlstenskassen (Kassen)** — a family meal-planning project.
+| Project | Access | Status |
+| --- | --- | --- |
+| [Dev Hub](https://luccelito.com) | Public | Live |
+| [Glyph Studio](https://glyph.luccelito.com) | Public | Live |
+| [Karlstenskassen (Kassen)](https://kassen.luccelito.com) | Internal, family access only | Live |
 
 Each application is developed and deployed independently. This repository is dedicated to the **Dev Hub**, not a monorepo for all projects.
 
-## Planned setup
+## Setup
 
 - **Hosting:** Cloudflare Workers with static assets.
 - **Deployment:** Wrangler via GitHub Actions.
 - **Infrastructure:** OpenTofu in [luccelito-infra](https://github.com/LucasKarlsten/luccelito-infra).
 - **Domain:** [luccelito.com](https://luccelito.com).
 
-The first version uses plain HTML and CSS. The deployment workflow is not configured yet, and the site is not deployed.
+The site uses plain HTML and CSS. Pull requests run validation and a deployment dry run; changes to main trigger production deployment.
 
 ## Repository responsibilities
 
@@ -30,18 +33,13 @@ The first version uses plain HTML and CSS. The deployment workflow is not config
 
 Application deployments and infrastructure changes are managed separately to avoid two tools owning the same resource.
 
-## Status
-
-🚧 **Bootstrap phase** — static landing page and Wrangler configuration are in place; deployment pipeline is next.
-
-## Next steps
-
-1. Validate the minimal developer hub locally.
-2. Pin Wrangler and commit the dependency lockfile.
-3. Add a GitHub Actions deployment workflow with a scoped Cloudflare token.
-4. Publish the first version at `luccelito.com`.
-5. Link Glyph Studio and Kassen as they become available.
-
 ## Local development
 
-With Node.js installed, run `npx wrangler dev` from the repository root to preview the site. Wrangler is not pinned yet; pinning it and adding a lockfile are required before CI deployment.
+With Node.js installed, run:
+
+```sh
+npm ci
+npm exec -- wrangler dev
+```
+
+See [DEPLOYMENT.md](DEPLOYMENT.md) for deployment details.
