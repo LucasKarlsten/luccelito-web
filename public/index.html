@@ -2,14 +2,21 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta name="theme-color" content="#1e1e2e">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Lucas Karlsten's developer hub. Projects, experiments and things I'm building.">
   <title>luccelito / developer hub</title>
+  <link rel="canonical" href="https://luccelito.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="luccelito / developer hub">
+  <meta property="og:description" content="Lucas Karlsten's developer hub. Projects, experiments and things I'm building.">
+  <meta property="og:url" content="https://luccelito.com/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
   <main>
-    <header><span class="prompt">~/luccelito</span><a href="https://github.com/LucasKarlsten">GitHub ↗</a></header>
+    <header><span class="prompt">~/luccelito</span><a href="https://github.com/LucasKarlsten">GitHub</a></header>
     <section class="intro">
       <p class="eyebrow">01 / developer hub</p>
       <h1>Hey, I'm Lucas<span>.</span></h1>
@@ -18,8 +25,23 @@
     <section aria-labelledby="projects">
       <h2 id="projects">Projects</h2>
       <div class="projects">
-        <article><span class="eyebrow">01 / live</span><h3>Glyph Studio</h3><p>A creative workspace for terminal-style graphics and text.</p><a href="https://glyph.luccelito.com">Open Glyph Studio ↗</a></article>
-        <article><span class="eyebrow">02 / live · internal</span><h3>Karlstenskassen</h3><p>A simpler way to plan family meals and grocery lists.</p><p class="eyebrow">Family access only</p><a href="https://kassen.luccelito.com">Open Kassen ↗</a></article>
+        <article class="project-card">
+          <span class="project-status">Public</span>
+          <h3>Glyph Studio</h3>
+          <p>Make terminal animations with ASCII and Braille, then export them as Bash scripts.</p>
+          <div class="project-links">
+            <a href="https://glyph.luccelito.com">Open Glyph Studio</a>
+            <a href="https://github.com/LucasKarlsten/GlyphStudio">Source code</a>
+          </div>
+        </article>
+        <article class="project-card">
+          <span class="project-status project-status--private">Family access only</span>
+          <h3>KarlstensKassen</h3>
+          <p>Plan the week's dinners, browse the family recipe bank, and keep one grocery list.</p>
+          <div class="project-links">
+            <a href="https://kassen.luccelito.com">Open Kassen</a>
+          </div>
+        </article>
       </div>
     </section>
     <footer>Built by Lucas Karlsten <span>●</span></footer>

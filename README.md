@@ -10,7 +10,7 @@ A small home for my projects, experiments, and things I'm building.
 | --- | --- | --- |
 | [Dev Hub](https://luccelito.com) | Public | Live |
 | [Glyph Studio](https://glyph.luccelito.com) | Public | Live |
-| [Karlstenskassen (Kassen)](https://kassen.luccelito.com) | Internal, family access only | Live |
+| [KarlstensKassen](https://kassen.luccelito.com) | Internal, family access only | Live |
 
 Each application is developed and deployed independently. This repository is dedicated to the **Dev Hub**, not a monorepo for all projects.
 
@@ -21,7 +21,7 @@ Each application is developed and deployed independently. This repository is ded
 - **Infrastructure:** OpenTofu in [luccelito-infra](https://github.com/LucasKarlsten/luccelito-infra).
 - **Domain:** [luccelito.com](https://luccelito.com).
 
-The site uses plain HTML and CSS. Pull requests run validation and a deployment dry run; changes to main trigger production deployment.
+The site uses plain HTML and CSS. Pull requests run the homepage checks and a deployment dry run; changes to main trigger production deployment.
 
 ## Repository responsibilities
 
@@ -39,6 +39,7 @@ With Node.js installed, run:
 
 ```sh
 npm ci
+npm test
 npm exec -- wrangler dev
 ```
 
