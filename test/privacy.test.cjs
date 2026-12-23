@@ -9,7 +9,9 @@ test('the policy is served at the URL that KarlstensKassen links to', async () =
   assert.match(await policy, /<link rel="canonical" href="https:\/\/luccelito\.com\/privacy\/karlstenskassen\/">/);
 });
 
-test('the owner has confirmed the controller and contact address', async () => {
-  // Deployment depends on this test, so an unfinished policy cannot go live.
-  assert.doesNotMatch(await policy, /\[[A-ZÅÄÖ]+\]/, 'replace the placeholders after owner confirmation');
+test('the policy names the controller and a contact address', async () => {
+  const html = await policy;
+  assert.match(html, /<p>Lucas Karlsten ansvarar för personuppgifterna/);
+  assert.match(html, /<a href="mailto:privacy@luccelito\.com">privacy@luccelito\.com<\/a>/);
+  assert.doesNotMatch(html, /\[[A-ZÅÄÖ]+\]/, 'no placeholders may remain');
 });
