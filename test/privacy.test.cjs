@@ -15,3 +15,10 @@ test('the policy names the controller and a contact address', async () => {
   assert.match(html, /<a href="mailto:privacy@luccelito\.com">privacy@luccelito\.com<\/a>/);
   assert.doesNotMatch(html, /\[[A-ZÅÄÖ]+\]/, 'no placeholders may remain');
 });
+
+test('the policy covers saved choices and how to delete them', async () => {
+  const html = await policy;
+  assert.match(html, /Valda varor och glutenkontroller<\/strong> finns kvar tills du tar bort dem/);
+  assert.match(html, /koppla från Mathem, och då raderas alla direkt/);
+  assert.doesNotMatch(html, /fyra bestämda varor/, 'the fixed test search is gone');
+});
