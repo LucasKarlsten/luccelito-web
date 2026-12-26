@@ -29,3 +29,7 @@ test('the policy covers lists sent to Mathem', async () => {
   assert.match(html, /Listan hos Mathem<\/strong> finns kvar där tills du själv tar bort den/);
   assert.doesNotMatch(html, /ändrar ingenting hos Mathem/);
 });
+
+test('the policy says where product images come from', async () => {
+  assert.match(await policy, /Bilderna hämtas direkt från Mathems bildserver, images\.mathem\.se\. Den ser då din IP-adress/);
+});
