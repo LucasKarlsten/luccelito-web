@@ -43,4 +43,6 @@ npm test
 npm exec -- wrangler dev
 ```
 
+The home screen icons are rendered from `public/favicon.svg`. Run `npm run icons` after changing it, and commit the PNG files.
+
 See [DEPLOYMENT.md](DEPLOYMENT.md) for deployment details.
