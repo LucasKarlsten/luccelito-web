@@ -22,3 +22,10 @@ test('the policy covers saved choices and how to delete them', async () => {
   assert.match(html, /koppla från Mathem, och då raderas alla direkt/);
   assert.doesNotMatch(html, /fyra bestämda varor/, 'the fixed test search is gone');
 });
+
+test('the policy covers lists sent to Mathem', async () => {
+  const html = await policy;
+  assert.match(html, /Det enda vi ändrar hos Mathem är att skapa listan du har godkänt/);
+  assert.match(html, /Listan hos Mathem<\/strong> finns kvar där tills du själv tar bort den/);
+  assert.doesNotMatch(html, /ändrar ingenting hos Mathem/);
+});
