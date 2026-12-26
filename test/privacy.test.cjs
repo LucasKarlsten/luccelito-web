@@ -31,5 +31,5 @@ test('the policy covers lists sent to Mathem', async () => {
 });
 
 test('the policy says where product images come from', async () => {
-  assert.match(await policy, /Bilderna hämtas direkt från den server som Mathem anger. Den ser då din IP-adress/);
+  assert.match(await policy, /Bilderna hämtas direkt från Mathems bildserver, images\.mathem\.se\. Den ser då din IP-adress/);
 });
