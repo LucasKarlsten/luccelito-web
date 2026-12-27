@@ -7,7 +7,7 @@ const { icons, render } = require('../scripts/icons.cjs');
 
 const publicRoot = resolve(__dirname, '../public');
 const read = path => readFile(resolve(publicRoot, '.' + path));
-const pages = ['/index.html', '/privacy/karlstenskassen/index.html'];
+const pages = ['/index.html', '/privacy/spork/index.html'];
 
 test('the icons are opaque squares of the right size, rendered from the current logo', async () => {
   for (const [name, size] of Object.entries(icons)) {
