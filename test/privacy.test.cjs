@@ -3,10 +3,10 @@ const assert = require('node:assert/strict');
 const { readFile } = require('node:fs/promises');
 const { resolve } = require('node:path');
 
-const policy = readFile(resolve(__dirname, '../public/privacy/karlstenskassen/index.html'), 'utf8');
+const policy = readFile(resolve(__dirname, '../public/privacy/spork/index.html'), 'utf8');
 
-test('the policy is served at the URL that KarlstensKassen links to', async () => {
-  assert.match(await policy, /<link rel="canonical" href="https:\/\/luccelito\.com\/privacy\/karlstenskassen\/">/);
+test('the policy is served at the URL that Spork links to', async () => {
+  assert.match(await policy, /<link rel="canonical" href="https:\/\/luccelito\.com\/privacy\/spork\/">/);
 });
 
 test('the policy names the controller and a contact address', async () => {
@@ -32,4 +32,11 @@ test('the policy covers lists sent to Mathem', async () => {
 
 test('the policy says where product images come from', async () => {
   assert.match(await policy, /Bilderna hämtas direkt från Mathems bildserver, images\.mathem\.se\. Den ser då din IP-adress/);
+});
+
+test('old policy links redirect to the canonical Spork policy', async () => {
+  const redirects = await readFile(resolve(__dirname,'../public/_redirects'),'utf8');
+  assert.match(redirects, /^\/privacy\/karlstenskassen\/ \/privacy\/spork\/ 301$/m);
+  assert.match(redirects, /^\/privacy\/karlstenskassen \/privacy\/spork\/ 301$/m);
+  assert.doesNotMatch(await policy, /KarlstensKassen/);
 });

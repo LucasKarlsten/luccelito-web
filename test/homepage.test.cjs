@@ -33,12 +33,12 @@ test('the canonical URL matches sharing metadata', async () => {
 test('the project links and access labels stay on the correct cards', async () => {
   const cards = [...(await homepage).matchAll(/<article\b[^>]*>([\s\S]*?)<\/article>/g)].map(([, card]) => card);
   const glyph = cards.find(card => card.includes('<h3>Glyph Studio</h3>'));
-  const kassen = cards.find(card => card.includes('<h3>KarlstensKassen</h3>'));
-  assert.ok(glyph && kassen, 'both project cards must exist');
+  const spork = cards.find(card => card.includes('<h3>Spork</h3>'));
+  assert.ok(glyph && spork, 'both project cards must exist');
   assert.match(glyph, /href="https:\/\/glyph\.luccelito\.com"/);
   assert.match(glyph, /href="https:\/\/github\.com\/LucasKarlsten\/GlyphStudio"/);
   assert.match(glyph, />Public</);
-  assert.match(kassen, /href="https:\/\/kassen\.luccelito\.com"/);
-  assert.match(kassen, />Family access only</);
-  assert.doesNotMatch(kassen, /github\.com/, 'do not advertise the private repository');
+  assert.match(spork, /href="https:\/\/spork\.luccelito\.com"/);
+  assert.match(spork, />Family access only</);
+  assert.doesNotMatch(spork, /github\.com/, 'do not advertise the private repository');
 });
